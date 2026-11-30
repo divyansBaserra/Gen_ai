@@ -39,8 +39,7 @@ branch_chain = RunnableBranch(
     (lambda x:x.sentiment == 'negative',template2 | model | parser),
     # converting it into a runnable using RunnableLamnda and it covert lambda function into fct 
     RunnableLambda(lambda x:'could not find sentiment')
-
-
+    
 )
 
 chain =classifier_chain | branch_chain
@@ -48,3 +47,4 @@ result = chain.invoke({"feedback":'This is a beautiful phone'})
 # classifier_chain.get_graph().print_ascii()
 print(result)
 chain.get_graph().print_ascii()
+
